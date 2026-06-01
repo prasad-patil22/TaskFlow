@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { Plus, Trash2, Clock, CheckCircle2, Circle, AlertCircle, Calendar, MoreVertical, X, Loader2 } from "lucide-react";
+import { Plus, Trash2, Clock, CheckCircle2, Circle, AlertCircle, Calendar, X, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const TaskControl = () => {
@@ -20,13 +20,14 @@ const TaskControl = () => {
     stage: "Todo",
   });
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchTasks();
   }, []);
 
   const fetchTasks = async () => {
     try {
-      const res = await axios.get("http://localhost:8000/api/tasks", {
+      const res = await axios.get("https://taskflow-0udh.onrender.com/api/tasks", {
         headers: { Authorization: token },
       });
       setTasks(res.data.tasks);
@@ -50,7 +51,7 @@ const TaskControl = () => {
 
     setIsSubmitting(true);
     try {
-      await axios.post("http://localhost:8000/api/tasks/create", formData, {
+      await axios.post("https://taskflow-0udh.onrender.com/api/tasks/create", formData, {
         headers: { Authorization: token },
       });
 
@@ -71,7 +72,7 @@ const TaskControl = () => {
       setTasks(tasks.map(t => t._id === id ? { ...t, stage } : t));
       
       await axios.put(
-        `http://localhost:8000/api/tasks/${id}`,
+        `https://taskflow-0udh.onrender.com/api/tasks/${id}`,
         { stage },
         { headers: { Authorization: token } }
       );
@@ -86,7 +87,7 @@ const TaskControl = () => {
     if (!deleteModal.taskId) return;
     
     try {
-      await axios.delete(`http://localhost:8000/api/tasks/${deleteModal.taskId}`, {
+      await axios.delete(`https://taskflow-0udh.onrender.com/api/tasks/${deleteModal.taskId}`, {
         headers: { Authorization: token },
       });
       

@@ -12,13 +12,14 @@ const MangeTasks = () => {
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchUsers();
   }, []);
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:8000/api/users/all", {
+      const res = await axios.get("https://taskflow-0udh.onrender.com/api/users/all", {
         headers: {
           Authorization: token,
         },

@@ -13,6 +13,7 @@ const UserTasks = () => {
   const [loading, setLoading] = useState(true);
   const token = localStorage.getItem("token");
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchTasks();
   }, [userId]);
@@ -20,7 +21,7 @@ const UserTasks = () => {
   const fetchTasks = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:8000/api/tasks/user/${userId}`,
+        `https://taskflow-0udh.onrender.com/api/tasks/user/${userId}`,
         {
           headers: {
             Authorization: token,

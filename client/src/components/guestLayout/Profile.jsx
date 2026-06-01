@@ -19,13 +19,14 @@ const Profile = () => {
 
   const token = localStorage.getItem("token");
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchProfile();
   }, []);
 
   const fetchProfile = async () => {
     try {
-      const res = await axios.get("http://localhost:8000/api/users/profile", {
+      const res = await axios.get("https://taskflow-0udh.onrender.com/api/users/profile", {
         headers: { Authorization: token },
       });
       setUser(res.data.user);
@@ -43,7 +44,7 @@ const Profile = () => {
     setIsLoadingProfile(true);
     try {
       await axios.put(
-        "http://localhost:8000/api/users/profile",
+        "https://taskflow-0udh.onrender.com/api/users/profile",
         { name, email },
         { headers: { Authorization: token } }
       );
@@ -60,7 +61,7 @@ const Profile = () => {
     setIsLoadingPassword(true);
     try {
       await axios.put(
-        "http://localhost:8000/api/users/change-password",
+        "https://taskflow-0udh.onrender.com/api/users/change-password",
         { oldPassword, newPassword },
         { headers: { Authorization: token } }
       );

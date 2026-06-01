@@ -26,7 +26,7 @@ const Register = () => {
 
     try {
       await axios.post(
-        "http://localhost:8000/api/users/register",
+        "https://taskflow-0udh.onrender.com/api/users/register",
         formData
       );
 
