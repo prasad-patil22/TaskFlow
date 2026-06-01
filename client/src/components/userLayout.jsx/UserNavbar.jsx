@@ -25,7 +25,7 @@ const UserNavbar = () => {
         <div className="flex justify-between h-16 items-center">
 
           <NavLink to="/user/tasks" className="flex items-center gap-3 group">
-            <img src="https://www.flaticon.com/free-animated-icon/task-management_16104409" alt="Logo" className="w-8 h-8 rounded-lg object-cover shadow-sm group-hover:scale-105 transition-transform" />
+            <img src="/tasklogo.gif" alt="Logo" className="w-8 h-8 rounded-lg object-cover shadow-sm group-hover:scale-105 transition-transform" />
             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-emerald-500">
               TaskFlow
             </span>

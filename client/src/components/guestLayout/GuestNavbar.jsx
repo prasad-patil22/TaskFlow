@@ -17,7 +17,7 @@ const GuestNavbar = () => {
         <div className="flex justify-between h-16 items-center">
 
           <NavLink to="/" className="flex items-center gap-3 group">
-            <img src="https://cdn-icons-gif.flaticon.com/15401/15401372.gif" alt="Logo" className="w-8 h-8 rounded-lg object-cover shadow-sm group-hover:scale-105 transition-transform" />
+            <img src="/tasklogo.gif" alt="Logo" className="w-8 h-8 rounded-lg object-cover shadow-sm group-hover:scale-105 transition-transform" />
             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-emerald-500">
               TaskFlow
             </span>
